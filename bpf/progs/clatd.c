@@ -249,7 +249,8 @@ function int nat64(struct __sk_buff* skb,
 
 DEFINE_BPF_PROG_KVER(schedcls, ingress6_clat_ether, AID_SYSTEM, 4_14)
 (struct __sk_buff* skb) {
-    return nat64(skb, ETHER, KVER_4_14);
+    // 4.4 kernel lacks bpf_skb_adjust_room(); use the pre-4.14 path.
+    return nat64(skb, ETHER, KVER_4_9);
 }
 
 DEFINE_BPF_PROG_KVER_RANGE(schedcls, ingress6_clat_ether, AID_SYSTEM, 4_9, 4_14)
@@ -259,7 +260,8 @@ DEFINE_BPF_PROG_KVER_RANGE(schedcls, ingress6_clat_ether, AID_SYSTEM, 4_9, 4_14)
 
 DEFINE_BPF_PROG_KVER(schedcls, ingress6_clat_rawip, AID_SYSTEM, 4_14)
 (struct __sk_buff* skb) {
-    return nat64(skb, RAWIP, KVER_4_14);
+    // 4.4 kernel lacks bpf_skb_adjust_room(); use the pre-4.14 path.
+    return nat64(skb, RAWIP, KVER_4_9);
 }
 
 DEFINE_BPF_PROG_KVER_RANGE(schedcls, ingress6_clat_rawip, AID_SYSTEM, 4_9, 4_14)
