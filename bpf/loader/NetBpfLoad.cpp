@@ -984,7 +984,8 @@ static int pinProg(const borrowed_fd& fd, const struct bpf_prog_def& progDef) {
 }
 
 static int validateProg(const borrowed_fd& fd, const char* const progPinLoc) {
-    if (!isAtLeastKernelVersion(4, 14)) {
+    // Linux 4.4 has no BPF_OBJ_GET_INFO_BY_FD support for programs.
+    if (!isAtLeastKernelVersion(4, 19)) {
         return 0;
     }
     int progId = bpfGetFdProgId(fd);
