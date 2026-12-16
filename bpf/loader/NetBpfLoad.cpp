@@ -1872,7 +1872,7 @@ static int doLoad(char** argv, char * const envp[]) {
     }
 
     // unreachable before U QPR3
-    if (exists(uprobestatsBpfLoader)) {
+    if (isAtLeastKernelVersion(5, 8) && exists(uprobestatsBpfLoader)) {
       ALOGI("done, transferring control to uprobestatsbpfload.");
       const char *args[] = {
           uprobestatsBpfLoader,
