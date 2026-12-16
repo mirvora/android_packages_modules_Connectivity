@@ -2655,7 +2655,9 @@ public class ConnectivityService extends IConnectivityManager.Stub
                 ? mDeps.makeMultiProxyTracker(mContext, mHandler)
                 : mDeps.makeProxyTracker(mContext, mHandler);
 
-        if (mDeps.isAtLeastB()) {
+        // The listener reads a BPF ring buffer, which kernels before 5.8 can't create.
+        if (mDeps.isAtLeastB() && new java.io.File(
+                "/sys/fs/bpf/netd_shared/map_netd_local_net_note_op_ringbuf").exists()) {
             mLocalNetEventListener = mDeps.getLocalNetEventListener(
                     mContext,
                     mHandler.getLooper(),
@@ -5082,7 +5084,9 @@ public class ConnectivityService extends IConnectivityManager.Stub
             mSatisfiedByLocalNetworkMetrics.start();
         }
 
-        if (mBpfNetMaps.isLoopbackAccessMetricsEnabled()) {
+        // Reads a BPF ring buffer (kernel 5.8+).
+        if (mBpfNetMaps.isLoopbackAccessMetricsEnabled() && new java.io.File(
+                "/sys/fs/bpf/netd_shared/map_netd_loopback_access_ringbuf").exists()) {
             BpfEventPoller.nativeInitLoopbackEventConsumer();
         }
 
