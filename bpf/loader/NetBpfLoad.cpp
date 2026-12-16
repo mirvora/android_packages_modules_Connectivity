@@ -763,6 +763,13 @@ static enum bpf_map_type sanitizeMapType(enum bpf_map_type type) {
         // programs as being 5.4+...
         return  BPF_MAP_TYPE_HASH;
     }
+    if (type == BPF_MAP_TYPE_LRU_HASH) {
+        // Linux 4.4/4.9 trees lack LRU hash maps; plain HASH has the same
+        // userspace ABI and works for the small cache maps here.
+        return BPF_MAP_TYPE_HASH;
+    }
+    if (type == BPF_MAP_TYPE_LRU_PERCPU_HASH)
+        return BPF_MAP_TYPE_PERCPU_HASH;
     // No sanitization is required.
     return type;
 }
