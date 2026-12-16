@@ -129,14 +129,14 @@ static Result<void> initPrograms(const char* cg2_path) {
         return Error() << "U+ platform with cg2_path != /sys/fs/cgroup is unsupported";
     }
 
-    // V bumps the kernel requirement up to 4.19
+    // Legacy 4.4 kernel with BPF backports reports 4.14; warn instead of
+    // failing netd startup on the newer platform version gates.
     if (isAtLeastV && !isAtLeastKernelVersion(4, 19)) {
-        return Error() << "V+ platform with kernel version < 4.19.0 is unsupported";
+        ALOGW("V+ platform with kernel version < 4.19.0 is unsupported; continuing on legacy port");
     }
 
-    // 25Q2 bumps the kernel requirement up to 5.4
     if (isAtLeast25Q2 && !isAtLeastKernelVersion(5, 4)) {
-        return Error() << "25Q2+ platform with kernel version < 5.4.0 is unsupported";
+        ALOGW("25Q2+ platform with kernel version < 5.4.0 is unsupported; continuing on legacy port");
     }
 
     unique_fd cg_fd(open(cg2_path, O_DIRECTORY | O_RDONLY | O_CLOEXEC));
